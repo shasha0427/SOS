@@ -1,0 +1,285 @@
+.sos-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 85vh;
+}
+
+.sos-btn {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: red;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+}
+
+.sos-btn:hover {
+  background: darkred;
+}
+/* ===== Confirmation Container ===== */
+.confirm-box {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 360px;
+  background: linear-gradient(180deg, #ffffff, #f3f5f9);
+  border-radius: 18px;
+  padding: 22px 24px;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  z-index: 999;
+
+  /* 🔥 Advanced entrance animation */
+  animation: slideFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+             subtleFloat 4s ease-in-out infinite;
+}
+
+/* ===== Text ===== */
+.confirm-box p {
+  font-size: 15px;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  text-align: center;
+  font-weight: 500;
+  animation: textFadeIn 0.6s ease both;
+}
+
+/* ===== Button Group ===== */
+.confirm-actions {
+  display: flex;
+  gap: 14px;
+}
+
+/* ===== YES BUTTON (Primary Action) ===== */
+.confirm-yes {
+  flex: 1;
+  background: linear-gradient(135deg, #ff1744, #c4001d);
+  color: #fff;
+  border: none;
+  padding: 12px 0;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(196, 0, 29, 0.5);
+
+  /* 🔥 Micro-interactions */
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.confirm-yes:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 18px 45px rgba(196, 0, 29, 0.65);
+  filter: brightness(1.06);
+}
+
+.confirm-yes:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* ===== CANCEL BUTTON ===== */
+.confirm-no {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.06);
+  color: #222;
+  border: none;
+  padding: 12px 0;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.confirm-no:hover {
+  background: rgba(0, 0, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+.confirm-no:active {
+  transform: translateY(0);
+}
+
+/* ===== Animations ===== */
+
+/* Entrance animation */
+@keyframes slideFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 30px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* Gentle floating (premium feel) */
+@keyframes subtleFloat {
+  0% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-6px);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Text fade-in */
+@keyframes textFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================== */
+/* 🔔 TOASTIFY – MODERN CLEAN UI */
+/* =============================== */
+
+.Toastify__toast-container {
+  padding: 12px;
+}
+
+/* Base toast */
+.custom-toast {
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: rgba(20, 20, 20, 0.88) !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  animation: toastFadeSlide 0.35s ease-out;
+}
+
+/* Toast body text */
+.custom-toast-body {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+/* SUCCESS TOAST */
+.Toastify__toast--success.custom-toast {
+  border-left: 5px solid #00e676;
+}
+
+/* ERROR TOAST */
+.Toastify__toast--error.custom-toast {
+  border-left: 5px solid #ff1744;
+}
+
+/* INFO TOAST */
+.Toastify__toast--info.custom-toast {
+  border-left: 5px solid #2979ff;
+}
+
+/* Progress bar */
+.Toastify__progress-bar {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.3)
+  ) !important;
+}
+
+/* Close button */
+.Toastify__close-button {
+  color: #ffffff;
+  opacity: 0.6;
+}
+
+.Toastify__close-button:hover {
+  opacity: 1;
+}
+
+/* =============================== */
+/* ✨ Safe Animation (NO scale) */
+/* =============================== */
+
+@keyframes toastFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+/* ===== Enhanced SOS Button with Pulse Effect ===== */
+.sos-btn {
+  animation: sosPulse 2s ease-in-out infinite;
+  transition: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sos-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+/* Dramatic pulse animation */
+@keyframes sosPulse {
+  0%, 100% {
+    box-shadow: 0 0 30px rgba(255, 0, 0, 0.7), 0 0 60px rgba(255, 0, 0, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.9), 0 0 100px rgba(255, 0, 0, 0.5);
+  }
+}
+
+/* ===== Vibration effect on click ===== */
+@keyframes vibrate {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.sos-btn.vibrating {
+  animation: vibrate 0.3s, sosPulse 2s ease-in-out infinite;
+}
+
+/* ===== Ripple effect ===== */
+.sos-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 0.6s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+  }
+}
