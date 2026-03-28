@@ -1,0 +1,85 @@
+.contacts-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.contacts-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.form input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.form button {
+  padding: 10px 20px;
+  border: none;
+  background: #d32f2f;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 12px 15px;
+  margin-bottom: 10px;
+
+  background: white;
+  border-radius: 8px;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* DARK MODE */
+body.dark .card {
+  background: #1e293b;
+  color: white;
+}
+
+body.dark .form input {
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .form {
+    flex-direction: column;
+  }
+
+  .form button {
+    width: 100%;
+  }
+
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .card button {
+    align-self: flex-end;
+  }
+}

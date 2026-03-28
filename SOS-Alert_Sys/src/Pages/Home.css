@@ -1,0 +1,167 @@
+/* 🔥 BACKGROUND */
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 20px;
+
+  background: linear-gradient(
+    to bottom right,
+    #e3f2fd,
+    #f8fbff,
+    #eef2f7
+  );
+}
+
+/* 🌙 DARK MODE BACKGROUND */
+body.dark .home-container {
+  background: linear-gradient(
+    to bottom right,
+    #020617,
+    #0f172a,
+    #1e293b
+  );
+}
+
+/* 🔳 CARD */
+.home-card {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1100px;
+
+  padding: 50px;
+
+  background: #ffffff;
+  border-radius: 14px;
+   background-image: url('./homebg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* 🌙 DARK CARD */
+body.dark .home-card {
+  background: #1e293b;
+  color: white;
+   background-image: url('./homebg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* 🎯 CENTER CONTENT */
+.home-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  max-width: 500px;
+}
+
+/* TEXT */
+.home-text {
+  margin-top: 20px;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+/* DARK TEXT */
+body.dark .home-text {
+  color: #cbd5f5;
+}
+
+/* INFO BOX */
+.info-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 20px;
+  padding: 15px;
+
+  background: #e3f2fd;
+  border-radius: 8px;
+
+  color: #1e3a8a;
+  font-size: 14px;
+}
+
+/* DARK INFO BOX */
+body.dark .info-box {
+  background: #0f172a;
+  color: #38bdf8;
+}
+
+/* FOOTER */
+.home-footer {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+/* DARK FOOTER */
+body.dark .home-footer {
+  color: #cbd5f5;
+}
+
+/* LINK */
+.home-footer .link {
+  color: #1976d2;
+  cursor: pointer;
+}
+
+/* DARK LINK */
+body.dark .home-footer .link {
+  color: #38bdf8;
+}
+
+/* 📍 RIGHT ICON */
+.home-right {
+  position: absolute;
+  right: 40px;
+  font-size: 120px;
+  /* opacity: 0.7; */
+}
+
+/* ================= */
+/* 📱 MOBILE */
+/* ================= */
+@media (max-width: 768px) {
+  .home-card {
+    padding: 30px;
+  }
+
+  .home-right {
+    position: static;
+    margin-top: 20px;
+    font-size: 80px;
+  }
+}
+.home-icon{
+    width: 300px;
+    height: 300px;
+
+}
+.manage-link {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.manage-link a {
+  color: #d32f2f;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.manage-link a:hover {
+  text-decoration: underline;
+}

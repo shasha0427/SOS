@@ -280,6 +280,64 @@
 @keyframes ripple {
   to {
     transform: translate(-50%, -50%) scale(4);
-    opacity: 0;
+    /* opacity: 0; */
   }
+}
+.sos-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BIG SOS BUTTON */
+.sos-btn {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+
+  background: radial-gradient(circle, #ff5252, #c62828);
+  color: white;
+
+  font-size: 28px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+
+  box-shadow:
+    0 0 40px rgba(255,0,0,0.6),
+    0 0 80px rgba(255,0,0,0.3);
+
+  transition: all 0.3s ease;
+}
+
+/* GLOW EFFECT */
+.sos-btn:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 60px rgba(255,0,0,0.8),
+    0 0 120px rgba(255,0,0,0.4);
+}
+.sos-text{
+  color: #ffffff;
+}
+/* container fix */
+.sos-container {
+  display: flex;
+  flex-direction: column;   /* 🔥 makes text go below */
+  align-items: center;      /* 🔥 center horizontally */
+  justify-content: center;  /* 🔥 center vertically */
+  min-height: 80vh;         /* center in screen */
+  text-align: center;
+}
+
+/* text style */
+.sos-text {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+/* dark mode */
+body.dark .sos-text {
+  color: #ffffff;
 }

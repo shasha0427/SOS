@@ -4,94 +4,97 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./SOSButton.css";
 
-/* Initialize EmailJS */
-emailjs.init("VgbHtRLqGMIaZuhny"); // your PUBLIC KEY
+
+emailjs.init("VgbHtRLqGMIaZuhny");
 
 function SOSButton() {
   const [showConfirm, setShowConfirm] = useState(false);
 
-  // Show confirmation
-  const handleSOSClick = () => {
-    setShowConfirm(true);
-  };
+  const handleSOSClick = () => setShowConfirm(true);
+  const cancelSOS = () => setShowConfirm(false);
 
-  // Cancel SOS
-  const cancelSOS = () => {
-    setShowConfirm(false);
-  };
-
-  // Confirm SOS
   const confirmSOS = () => {
     setShowConfirm(false);
     sendSOS();
   };
 
-  /* 🔥 ACCURATE + FALLBACK LOCATION LOGIC */
   const sendSOS = () => {
     if (!navigator.geolocation) {
-      toast.error("Geolocation is not supported by this browser");
+      toast.error("Geolocation not supported");
       return;
     }
 
-    toast.info("📍 Getting your location...", {
-      autoClose: 3000,
-    });
+    toast.info("📍 Getting your location...");
 
     let watchId = null;
     let bestCoords = null;
     let attempts = 0;
     let sent = false;
 
-    const sendEmail = (coords) => {
+    const sendAllAlerts = (coords) => {
       if (sent) return;
       sent = true;
 
-      if (watchId) {
-        navigator.geolocation.clearWatch(watchId);
-      }
+      if (watchId) navigator.geolocation.clearWatch(watchId);
 
       const { latitude, longitude, accuracy } = coords;
-
       const mapLink = `https://www.google.com/maps?q=${latitude},${longitude}`;
 
-      const templateParams = {
-        latitude,
-        longitude,
-        map_link: mapLink,
-        accuracy: `${accuracy.toFixed(0)} meters`,
-      };
+      // 📧 GET EMAILS
+      let storedEmails =
+        JSON.parse(localStorage.getItem("contacts")) || [];
 
-    
+      const policeEmail = "police@example.com";
 
-      emailjs
-        .send(
-          "service_88fa34b",
-          "template_dyvwj2n",
-          templateParams
-        )
-        .then(() => {
-          toast.success(
-            `🚨 SOS SENT SUCCESSFULLY!\nAccuracy: ${accuracy.toFixed(0)} meters`,
-            { autoClose: 5000 }
-          );
-        })
-        .catch((error) => {
-          console.error("EmailJS Error:", error);
-          toast.error("❌ Failed to send SOS email");
-        });
+      // ensure police email always included
+      if (!storedEmails.includes(policeEmail)) {
+        storedEmails.push(policeEmail);
+      }
+
+      // 🔥 SEND EMAIL TO ALL
+      storedEmails.forEach((email) => {
+        emailjs
+          .send("service_88fa34b", "template_dyvwj2n", {
+            to_email: email,
+            latitude,
+            longitude,
+            map_link: mapLink,
+            accuracy: `${accuracy.toFixed(0)} meters`,
+          })
+          .then(() => {
+            toast.success(`📧 Sent to ${email}`);
+          })
+          .catch((err) => {
+            console.error(err);
+            toast.error(`❌ Failed: ${email}`);
+          });
+      });
+
+      toast.success("🚨 SOS Alert Sent Successfully!");
+
+      // 🌐 BACKEND (optional)
+      fetch("http://localhost:5000/api/sos", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          latitude,
+          longitude,
+          mapLink,
+          emails: storedEmails,
+        }),
+      });
     };
 
-    // 🔹 FALLBACK (guarantees location)
+    // 🔹 FALLBACK TIMER
     const fallbackTimer = setTimeout(() => {
       if (!sent) {
         navigator.geolocation.getCurrentPosition(
-          (position) => {
-            sendEmail(position.coords);
-          },
-          () => {
-            toast.error(
-              "Location access failed. Please enable GPS and allow location permission."
-            );
+          (pos) => sendAllAlerts(pos.coords),
+          (err) => {
+            console.error("Fallback Error:", err);
+            toast.error("❌ Location failed: " + err.message);
           },
           {
             enableHighAccuracy: true,
@@ -102,45 +105,50 @@ function SOSButton() {
       }
     }, 8000);
 
-    // 🔹 PRIMARY: wait for better accuracy
+    // 🔹 PRIMARY (HIGH ACCURACY)
     watchId = navigator.geolocation.watchPosition(
-      (position) => {
+      (pos) => {
         attempts++;
-        const { accuracy } = position.coords;
 
+        const { accuracy } = pos.coords;
+
+        // pick best accuracy
         if (!bestCoords || accuracy < bestCoords.accuracy) {
-          bestCoords = position.coords;
+          bestCoords = pos.coords;
         }
 
+        // stop when good accuracy OR enough attempts
         if (accuracy <= 50 || attempts >= 5) {
           clearTimeout(fallbackTimer);
-          sendEmail(bestCoords);
+          sendAllAlerts(bestCoords);
         }
       },
-      () => {
-        // ignore watch errors
+      (err) => {
+        console.error("Watch Error:", err);
+        toast.error("⚠️ Location error: " + err.message);
       },
       {
         enableHighAccuracy: true,
+        timeout: 10000,
         maximumAge: 0,
-        timeout: 20000,
       }
     );
   };
 
   return (
     <div className="sos-container">
-      {/* Toast Container */}
       <ToastContainer position="top-right" theme="dark" />
 
-      {/* SOS Button */}
       <button className="sos-btn" onClick={handleSOSClick}>
         🚨 <br />
         SEND NOW <br />
         SOS
       </button>
+      <p className="sos-text">
+  Click the SOS button to send your location
+</p>
+      
 
-      {/* Confirmation UI */}
       {showConfirm && (
         <div className="confirm-box">
           <p>⚠️ Are you sure you want to send an SOS alert?</p>

@@ -1,0 +1,47 @@
+.history-container {
+  width: 75%;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 16px;
+  background: #f9fbff;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.history-card {
+  background: white;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 10px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+/* 🌙 DARK MODE CONTAINER */
+body.dark .history-container {
+  background: #1e293b;   /* dark card background */
+  color: #e2e8f0;        /* light text */
+}
+
+/* 🌙 DARK MODE CARDS */
+body.dark .history-card {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+/* 🌙 TEXT INSIDE CARDS */
+body.dark .history-card p {
+  color: #cbd5f5;
+}
+
+/* 🌙 LINKS */
+body.dark .history-card a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+body.dark .history-card a:hover {
+  text-decoration: underline;
+}
+.history-card a {
+  color: #d32f2f;
+  font-weight: 500;
+}
